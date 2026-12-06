@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
-
 package com.frzn.cube.ui.theme
 
 import android.os.Build
@@ -13,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
  *
  * 颜色优先级：
  * 1. Android 12+ 且 [dynamicColor] 为 true → 系统动态取色（壁纸）
- * 2. 否则 → Blue 备用色板（[Color.kt](Color.kt)）
+ * 2. 否则 → M3E 内置 expressive 配色（adapted for light/dark）
  */
 @Composable
 fun CubeLauncherTheme(
@@ -28,65 +26,13 @@ fun CubeLauncherTheme(
             if (darkTheme) dynamicDarkColorScheme(context)
             else dynamicLightColorScheme(context)
         }
-        darkTheme -> {
-            darkColorScheme(
-                primary = BluePrimaryDark,
-                onPrimary = BlueOnPrimaryDark,
-                primaryContainer = BluePrimaryContainerDark,
-                onPrimaryContainer = BlueOnPrimaryContainerDark,
-                secondary = BlueSecondaryDark,
-                onSecondary = BlueOnSecondaryDark,
-                secondaryContainer = BlueSecondaryContainerDark,
-                onSecondaryContainer = BlueOnSecondaryContainerDark,
-                tertiaryContainer = BlueTertiaryContainerDark,
-                onTertiaryContainer = BlueOnTertiaryContainerDark,
-                surface = BlueSurfaceDark,
-                onSurface = BlueOnSurfaceDark,
-                surfaceVariant = BlueSurfaceVariantDark,
-                onSurfaceVariant = BlueOnSurfaceVariantDark,
-                outline = BlueOutlineDark,
-                outlineVariant = BlueOutlineVariantDark,
-                inverseSurface = BlueInverseSurfaceDark,
-                inverseOnSurface = BlueInverseOnSurfaceDark,
-                inversePrimary = BlueInversePrimaryDark,
-                error = BlueErrorDark,
-                onError = BlueOnErrorDark,
-                errorContainer = BlueErrorContainerDark,
-                onErrorContainer = BlueOnErrorContainerDark,
-            )
-        }
-        else -> {
-            lightColorScheme(
-                primary = BluePrimary,
-                onPrimary = BlueOnPrimary,
-                primaryContainer = BluePrimaryContainer,
-                onPrimaryContainer = BlueOnPrimaryContainer,
-                secondary = BlueSecondary,
-                onSecondary = BlueOnSecondary,
-                secondaryContainer = BlueSecondaryContainer,
-                onSecondaryContainer = BlueOnSecondaryContainer,
-                tertiaryContainer = BlueTertiaryContainer,
-                onTertiaryContainer = BlueOnTertiaryContainer,
-                surface = BlueSurface,
-                onSurface = BlueOnSurface,
-                surfaceVariant = BlueSurfaceVariant,
-                onSurfaceVariant = BlueOnSurfaceVariant,
-                outline = BlueOutline,
-                outlineVariant = BlueOutlineVariant,
-                inverseSurface = BlueInverseSurface,
-                inverseOnSurface = BlueInverseOnSurface,
-                inversePrimary = BlueInversePrimary,
-                error = BlueError,
-                onError = BlueOnError,
-                errorContainer = BlueErrorContainer,
-                onErrorContainer = BlueOnErrorContainer,
-            )
-        }
+        darkTheme -> expressiveDarkColorScheme()
+        else -> expressiveLightColorScheme()
     }
 
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
-        motionScheme = expressiveMotion(),
+        motionScheme = MotionScheme.expressive(),
     ) {
         content()
     }
