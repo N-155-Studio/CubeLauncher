@@ -55,7 +55,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.3")
 
     // M3E —— 显式覆盖 BOM 默认的 material3 版本
-    implementation("androidx.compose.material3:material3:1.5.0-alpha15")
+    implementation("androidx.compose.material3:material3:1.6.0-alpha02")
     implementation("androidx.compose.material:material-icons-core:1.7.8")
     implementation("androidx.compose.material:material-icons-extended:1.7.2")
 
