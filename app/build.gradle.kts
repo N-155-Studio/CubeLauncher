@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.frzn.cube"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.frzn.cube"
         minSdk = 31
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 26110701
         versionName = "beta.0.0.1"
 
