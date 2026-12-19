@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.frzn.cube"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.frzn.cube"
