@@ -9,8 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -22,24 +20,6 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-
-      - name: Install Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME/cmdline-tools/" 2>/dev/null || true
-          # Try common sdkmanager locations
-          for sm in \
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "$ANDROID_HOME/cmdline-tools/bin/sdkmanager" \
-            "/usr/local/bin/sdkmanager" \
-            "/opt/android-sdk/cmdline-tools/latest/bin/sdkmanager"; do
-            if [ -x "$sm" ]; then
-              yes | "$sm" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
-              exit 0
-            fi
-          done
-          # Fallback: if SDK already has the needed packages, just proceed
-          echo "sdkmanager not found, trying without..."
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
