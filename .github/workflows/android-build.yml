@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -21,23 +23,23 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Install Android SDK platform-36
+      - name: Install Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
-          # Find sdkmanager
-          SDKMGR=""
-          for candidate in \
+          ls "$ANDROID_HOME/cmdline-tools/" 2>/dev/null || true
+          # Try common sdkmanager locations
+          for sm in \
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "$ANDROID_HOME/cmdline-tools/11076708/bin/sdkmanager" \
-            "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"; do
-            if [ -f "$candidate" ]; then SDKMGR="$candidate"; break; fi
+            "$ANDROID_HOME/cmdline-tools/bin/sdkmanager" \
+            "/usr/local/bin/sdkmanager" \
+            "/opt/android-sdk/cmdline-tools/latest/bin/sdkmanager"; do
+            if [ -x "$sm" ]; then
+              yes | "$sm" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+              exit 0
+            fi
           done
-          if [ -z "$SDKMGR" ]; then
-            # Last resort: find it
-            SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
-          fi
-          echo "Using: $SDKMGR"
-          yes | "$SDKMGR" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+          # Fallback: if SDK already has the needed packages, just proceed
+          echo "sdkmanager not found, trying without..."
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
