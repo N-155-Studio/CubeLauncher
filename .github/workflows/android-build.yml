@@ -21,12 +21,21 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK platform-37
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-            "platforms;android-37" \
-            "build-tools;36.0.0" \
-            "platform-tools" --sdk_root="$ANDROID_HOME"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_HOME/cmdline-tools/"
+          # Find sdkmanager (version directory name may vary)
+          SDKMGR="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -f "$SDKMGR" ]; then
+            # Try other common paths
+            for d in "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager; do
+              if [ -f "$d" ]; then SDKMGR="$d"; break; fi
+            done
+          fi
+          echo "Using sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
