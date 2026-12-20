@@ -21,6 +21,18 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Install Android SDK platform-37
+        run: |
+          # Find sdkmanager
+          SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+          if [ -z "$SDKMGR" ]; then
+            echo "ERROR: sdkmanager not found in $ANDROID_HOME"
+            ls -la "$ANDROID_HOME/" 2>/dev/null || echo "ANDROID_HOME not set"
+            exit 1
+          fi
+          echo "Found sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" "platforms;android-37" "build-tools;36.0.0" "platform-tools"
+
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
 
