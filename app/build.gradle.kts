@@ -15,15 +15,30 @@ android {
         applicationId = "com.frzn.cube"
         minSdk = 31
         targetSdk = 36
-        versionCode = 26110701
-        versionName = "beta.0.0.1"
+        versionCode = 1
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }
 
+    // 固定签名（不随环境变化）
+    signingConfigs {
+        create("cube") {
+            storeFile = file("keystore/cubelauncher.jks")
+            storePassword = "cubelauncher"
+            keyAlias = "cubelauncher"
+            keyPassword = "cubelauncher"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("cube")
+            isMinifyEnabled = false
+        }
         release {
+            signingConfig = signingConfigs.getByName("cube")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -43,6 +58,32 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+    }
+}
+
+// 版本命名规则：
+//   versionCode = 构建号 × 100 + 年份后两位（如构建 #24, 2026 → 2426）
+//   versionName 根据 CUBE_BUILD_TYPE 环境变量:
+//     - "canary"(默认): "X.Y-Can.N"
+//     - "beta": "X.Y-Beta.N"（需 CUBE_BETA_INDEX）
+//     - "release": "X.Y"（无后缀）
+val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+val yearSuffix = (System.getenv("CUBE_YEAR_SUFFIX") ?: "26").toInt()
+val buildType = System.getenv("CUBE_BUILD_TYPE") ?: "canary"
+val betaIndex = System.getenv("CUBE_BETA_INDEX") ?: "1"
+
+val baseVersionName = "1.0"
+val fullVersionName = when (buildType) {
+    "canary" -> "$baseVersionName-Can.$buildNumber"
+    "beta" -> "$baseVersionName-Beta.$betaIndex"
+    "release" -> baseVersionName
+    else -> "$baseVersionName-Can.$buildNumber"
+}
+
+android {
+    defaultConfig {
+        versionCode = buildNumber * 100 + yearSuffix
+        versionName = fullVersionName
     }
 }
 
