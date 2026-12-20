@@ -65,21 +65,21 @@ fun CubeLauncherApp() {
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // 退出按钮：PressMorphTonalButton（有背景 + 圆角变换 + 点击退出 → 修复问题 3）
+            // 退出按钮：48×48dp 圆形 + 圆角变换 + 点击退出
             PressMorphTonalButton(
                 onClick = {
                     (context as? android.app.Activity)?.finishAffinity()
                 },
                 modifier = Modifier
-                    .width(56.dp)
-                    .height(40.dp),
-                idleCorner = 20.dp,
-                pressCorner = 8.dp,
+                    .size(48.dp),
+                idleCorner = 24.dp,
+                pressCorner = 12.dp,
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Logout,
                     contentDescription = "Logout",
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(24.dp),
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
 
