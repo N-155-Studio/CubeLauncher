@@ -21,25 +21,16 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Build Debug APK
+      - name: Install Android SDK platform-37.1
         run: |
-          echo "=== ANDROID_HOME=$ANDROID_HOME ==="
-          echo "=== Platforms ==="
-          ls "$ANDROID_HOME/platforms/" 2>/dev/null || echo "none"
-          echo "=== Build-tools ==="
-          ls "$ANDROID_HOME/build-tools/" 2>/dev/null || echo "none"
-          echo "=== Building ==="
-          ./gradlew assembleDebug --no-daemon > /tmp/build-full.log 2>&1
-          EXIT=$?
-          echo "=== Build exit code: $EXIT ==="
-          echo "=== Last 80 lines of build output ==="
-          tail -80 /tmp/build-full.log
-          echo "=== ERROR LINES ==="
-          grep -i "error\|FAILURE\|failed\|requires\|unresolved" /tmp/build-full.log | head -30
-          if [ $EXIT -ne 0 ]; then exit 1; fi
+          SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" "platforms;android-37.1" "build-tools;36.0.0" "platform-tools"
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
-        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: cube-launcher-debug
