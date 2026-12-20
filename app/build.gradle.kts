@@ -4,7 +4,11 @@ plugins {
 
 android {
     namespace = "com.frzn.cube"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.frzn.cube"
@@ -39,11 +43,6 @@ android {
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
-}
-
-// SDK 37 尚未发布，跳过依赖 AAR 的 compileSdk 元数据检查
-tasks.matching { it.name.startsWith("check") && it.name.contains("AarMetadata") } .configureEach {
-    enabled = false
 }
 
 dependencies {
