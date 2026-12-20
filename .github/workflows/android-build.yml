@@ -24,20 +24,19 @@ jobs:
       - name: Build Debug APK
         run: |
           echo "=== ANDROID_HOME=$ANDROID_HOME ==="
-          ls "$ANDROID_HOME/platforms/" 2>/dev/null || echo "no platforms"
-          ls "$ANDROID_HOME/build-tools/" 2>/dev/null || echo "no build-tools"
-          echo "=== Starting build ==="
-          ./gradlew assembleDebug --no-daemon 2>&1 | tee build.log
-          BUILD_EXIT=${PIPESTATUS[0]}
-          echo "=== Build exit code: $BUILD_EXIT ==="
-          exit $BUILD_EXIT
-
-      - name: Upload build log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: build.log
+          echo "=== Platforms ==="
+          ls "$ANDROID_HOME/platforms/" 2>/dev/null || echo "none"
+          echo "=== Build-tools ==="
+          ls "$ANDROID_HOME/build-tools/" 2>/dev/null || echo "none"
+          echo "=== Building ==="
+          ./gradlew assembleDebug --no-daemon > /tmp/build-full.log 2>&1
+          EXIT=$?
+          echo "=== Build exit code: $EXIT ==="
+          echo "=== Last 80 lines of build output ==="
+          tail -80 /tmp/build-full.log
+          echo "=== ERROR LINES ==="
+          grep -i "error\|FAILURE\|failed\|requires\|unresolved" /tmp/build-full.log | head -30
+          if [ $EXIT -ne 0 ]; then exit 1; fi
 
       - name: Upload APK
         if: success()
