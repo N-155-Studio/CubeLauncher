@@ -21,25 +21,13 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Debug SDK availability
+      - name: Build Debug APK
         run: |
           echo "=== ANDROID_HOME=$ANDROID_HOME ==="
-          echo "=== ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT ==="
-          echo "=== ls \$ANDROID_HOME ==="
-          ls -la "$ANDROID_HOME/" 2>/dev/null || echo "ANDROID_HOME not set or empty"
-          echo "=== ls \$ANDROID_HOME/platforms ==="
+          echo "=== Available platforms ==="
           ls "$ANDROID_HOME/platforms/" 2>/dev/null || echo "no platforms dir"
-          echo "=== ls \$ANDROID_HOME/build-tools ==="
-          ls "$ANDROID_HOME/build-tools/" 2>/dev/null || echo "no build-tools dir"
-          echo "=== sdkmanager list (available platforms) ==="
-          SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
-          echo "sdkmanager: $SDKMGR"
-          if [ -n "$SDKMGR" ]; then
-            "$SDKMGR" --list 2>/dev/null | grep "platforms;android-3" || echo "no android-3x found"
-          fi
-
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+          echo "=== Building ==="
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
