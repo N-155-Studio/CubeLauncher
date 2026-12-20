@@ -101,6 +101,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.core:core-splashscreen:1.0.1")
 
+    // 动态取色引擎（CMF 调色板 + Spec 2026）
+    implementation("com.materialkolor:material-kolor-material3:6.1.0")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")

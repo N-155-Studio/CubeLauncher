@@ -78,7 +78,7 @@ fun CubeLauncherApp() {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Logout,
                     contentDescription = "Logout",
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(36.dp),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
