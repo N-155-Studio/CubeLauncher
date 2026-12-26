@@ -4,13 +4,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.materialkolor.DynamicMaterialExpressiveTheme
 import com.materialkolor.PaletteStyle
+import com.materialkolor.material3.DynamicMaterialExpressiveTheme
 
 /**
  * CubeLauncher 全局主题。
  *
- * - 调色板样式：CMF（Color, Material, Finish）— 2026 规范
+ * - 调色板样式：CMF（Color, Material, Finish）
  * - 颜色规格：SPEC_2026（CMF 自动使用）
  * - 深色 + 浅色全 M3E
  * - 动效：MotionScheme.expressive()
