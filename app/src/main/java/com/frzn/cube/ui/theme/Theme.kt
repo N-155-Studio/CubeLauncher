@@ -6,7 +6,6 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.materialkolor.PaletteStyle
-import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.material3.DynamicMaterialExpressiveTheme
 
 /**
@@ -28,7 +27,6 @@ fun CubeLauncherTheme(
     DynamicMaterialExpressiveTheme(
         seedColor = seedColor,
         style = PaletteStyle.Cmf(tertiarySeedColor),
-        specVersion = ColorSpec.SpecVersion.SPEC_2026,
         isDark = darkTheme,
         animate = true,
         motionScheme = MotionScheme.expressive(),
