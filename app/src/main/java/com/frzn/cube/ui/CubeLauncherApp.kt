@@ -2,12 +2,14 @@
 
 package com.frzn.cube.ui
 
+import android.os.Build
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -27,8 +29,18 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun CubeLauncherApp() {
-    CubeLauncherTheme {
-        val context = LocalContext.current
+    val context = LocalContext.current
+    val isDark = isSystemInDarkTheme()
+
+    // Android 12+ 动态取色种子；否则品牌蓝
+    val seedColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val sysScheme = if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        sysScheme.primary
+    } else {
+        Color(0xFF0B57D0)
+    }
+
+    CubeLauncherTheme(seedColor = seedColor) {
         var showSheet by remember { mutableStateOf(true) }
         val sheetState = rememberModalBottomSheetState()
         val scope = rememberCoroutineScope()
@@ -46,7 +58,6 @@ fun CubeLauncherApp() {
         }
 
         Box(modifier = Modifier.fillMaxSize()) {
-            // 背景：引导界面（用 surface，比应用栏暗）
             OnboardingScreen(
                 modifier = Modifier
                     .fillMaxSize()
@@ -55,7 +66,7 @@ fun CubeLauncherApp() {
             )
         }
 
-        // 顶部应用栏 64dp（背景 surfaceContainer，与背景 surface 区分 → 修复问题 2）
+        // 顶部应用栏 64dp
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -65,7 +76,7 @@ fun CubeLauncherApp() {
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // 退出按钮：48×48dp 圆形 + 圆角变换 + 点击退出
+            // 退出按钮：48×48dp 圆形
             PressMorphTonalButton(
                 onClick = {
                     (context as? android.app.Activity)?.finishAffinity()
