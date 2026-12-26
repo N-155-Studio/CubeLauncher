@@ -5,6 +5,22 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type: canary, beta, or release'
+        required: false
+        default: 'canary'
+        type: choice
+        options:
+          - canary
+          - beta
+          - release
+      beta_index:
+        description: 'Beta index (only for beta builds)'
+        required: false
+        default: '1'
+        type: string
 
 jobs:
   build:
@@ -14,7 +30,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # 需要完整 git 历史生成 cubegit.txt
+          fetch-depth: 0
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -31,27 +47,27 @@ jobs:
 
       - name: Generate cubegit.txt (git log base64)
         run: |
-          # 获取完整 commit 记录（从最早到最新）
           git log --reverse --format="%H|%an|%ad|%s" --date=short > /tmp/cubegit_raw.txt
-          # Base64 编码后放入 assets 目录
           mkdir -p app/src/main/assets
           base64 /tmp/cubegit_raw.txt > app/src/main/assets/cubegit.txt
           echo "=== cubegit.txt ($(wc -l < /tmp/cubegit_raw.txt) commits) ==="
-          cat /tmp/cubegit_raw.txt
 
       - name: Build Debug APK
         run: |
           export CUBE_YEAR_SUFFIX="$(date +%y)"
-          export CUBE_BUILD_TYPE="canary"
+          # 从 workflow_dispatch 或默认 canary
+          BUILD_TYPE="${{ github.event.inputs.build_type || 'canary' }}"
+          BETA_INDEX="${{ github.event.inputs.beta_index || '1' }}"
+          export CUBE_BUILD_TYPE="$BUILD_TYPE"
+          export CUBE_BETA_INDEX="$BETA_INDEX"
+          echo "=== Building: type=$BUILD_TYPE betaIndex=$BETA_INDEX ==="
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
           echo "=== BUILD EXIT: $EXIT ==="
-          echo "=== COMPILE ERRORS ==="
-          grep -E "^e:|error:" /tmp/build.log | head -20
           exit $EXIT
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: cube-launcher-can
+          name: "cube-launcher-${{ github.event.inputs.build_type || 'can' }}"
           path: app/build/outputs/apk/debug/app-debug.apk
