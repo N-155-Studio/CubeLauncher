@@ -55,12 +55,9 @@ jobs:
       - name: Build Debug APK
         run: |
           export CUBE_YEAR_SUFFIX="$(date +%y)"
-          # 从 workflow_dispatch 或默认 canary
-          BUILD_TYPE="${{ github.event.inputs.build_type || 'canary' }}"
-          BETA_INDEX="${{ github.event.inputs.beta_index || '1' }}"
-          export CUBE_BUILD_TYPE="$BUILD_TYPE"
-          export CUBE_BETA_INDEX="$BETA_INDEX"
-          echo "=== Building: type=$BUILD_TYPE betaIndex=$BETA_INDEX ==="
+          export CUBE_BUILD_TYPE="beta"
+          export CUBE_BETA_INDEX="1"
+          echo "=== Building Beta.1 ==="
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
           echo "=== BUILD EXIT: $EXIT ==="
@@ -69,5 +66,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: "cube-launcher-${{ github.event.inputs.build_type || 'can' }}"
+          name: cube-launcher-beta
           path: app/build/outputs/apk/debug/app-debug.apk
