@@ -66,7 +66,7 @@ fun CubeLauncherApp() {
             )
         }
 
-        // 顶部应用栏 64dp
+        // 顶部应用栏 64dp（标题居中）
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -75,27 +75,8 @@ fun CubeLauncherApp() {
                 .statusBarsPadding()
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
         ) {
-            // 退出按钮：48×48dp 圆形
-            PressMorphTonalButton(
-                onClick = {
-                    (context as? android.app.Activity)?.finishAffinity()
-                },
-                modifier = Modifier
-                    .size(48.dp),
-                idleCorner = 24.dp,
-                pressCorner = 12.dp,
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.Logout,
-                    contentDescription = "Logout",
-                    modifier = Modifier.size(36.dp),
-                    tint = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-
-            Spacer(Modifier.width(12.dp))
-
             Text(
                 text = "CubeLauncher",
                 style = MaterialTheme.typography.titleLarge,
