@@ -92,3 +92,68 @@ Gradle: 9.6.0
 JDK: 17 (CI) / 21 (local)
 Signing: cubelauncher.jks (SHA-256)
 ```
+
+---
+
+## 完整提交记录 / Full Commit History
+
+> 从最初到最近 / Oldest to Newest
+
+| # | 短哈希 / Hash | 提交信息 / Commit Message |
+|---|---|---|
+| 1 | `cfb424b` | Initial commit |
+| 2 | `9be0f7d` | Prepare for README.md |
+| 3 | `e9d4af3` | Update README to indicate early development status |
+| 4 | `20e41a6` | chore: initialize CubeLauncher project |
+| 5 | `5952713` | fix: clean up unused imports in Theme.kt |
+| 6 | `d444223` | fix: edge-to-edge status bar + dynamic color support |
+| 7 | `7c2422d` | feat: PressMorphButton + PressMorphTonalButton with corner morphing |
+| 8 | `595d78e` | feat: fast corner morphing on all buttons (idle 24dp → press 10dp → release 24dp) |
+| 9 | `136561a` | feat: smooth corner morph button (idle 24dp → press 4dp → settle 7dp → release 24dp) |
+| 10 | `1a40f62` | feat: add release overshoot to 26dp then settle at 24dp |
+| 11 | `5efb328` | fix: use Animatable+LaunchedEffect for separate press/release springs |
+| 12 | `7fe48d4` | feat: adaptive icon with dual-layer (3D C + hexagon foreground, dark background) |
+| 13 | `51340ab` | fix: replace adaptive icon with correct dual-layer assets |
+| 14 | `3c0e40f` | feat: SplashScreen transition (foreground icon) + landscape orientation |
+| 15 | `08dbf0f` | feat: first-launch welcome screen with ModalBottomSheet + blurred background |
+| 16 | `beb8dc1` | feat: strict-spec first-launch screen (ModalBottomSheet + blurred onboarding) |
+| 17 | `165fe78` | fix: match reference screenshot layout strictly |
+| 18 | `8af8da5` | fix: 5 issues from user feedback |
+| 19 | `1bc83cb` | upgrade: material3 1.6.0-alpha02 + M3E Expressive colors + GitHub Actions |
+| 20 | `8cfebbc` | ci: retry GitHub Actions build |
+| 21 | `d8b5361` | ci: fix GitHub Actions (remove invalid android/setup-android action) |
+| 22 | `b648c2c` | ci: upgrade AGP 9.4.0 + Gradle 9.6.0 + compileSdk 37 for material3 1.6.0-alpha02 |
+| 23 | `ca19477` | ci: fix sdkmanager path detection in GitHub Actions |
+| 24 | `2306ed1` | ci: use compileSdk 36 + better sdkmanager path detection |
+| 25 | `b97c105` | fix: remove kotlinOptions (AGP 9.0+ built-in Kotlin) |
+| 26 | `c6dff6f` | fix: remove kotlin compose plugin (built into AGP 9.x) |
+| 27 | `a00e021` | use material3 1.5.0 stable + expressive color schemes (light/dark) |
+| 28 | `673f836` | ci: simplify SDK install step (robust sdkmanager detection) |
+| 29 | `9b605c1` | revert: AGP 8.9.2 + Gradle 8.11.1 + compileSdk 35 + material3 1.5.0 stable |
+| 30 | `4c08c25` | use material3 1.5.0-alpha15 + custom expressive color schemes (light/dark) |
+| 31 | `9d18166` | fix: logout button 48dp circle + icon tint onSurface; top bar uses surfaceContainer |
+| 32 | `93a3fb8` | material3 1.5.0 STABLE + AGP 9.4.0 + compileSdk 37 |
+| 33 | `74d5089` | ci: debug step to check available SDK platforms on runner |
+| 34 | `8cb20c3` | ci: rely on pre-installed SDK on runner (no manual sdkmanager) |
+| 35 | `d996583` | ci: print SDK dirs + tail Gradle output for debugging |
+| 36 | `841ab15` | compileSdk 36 + skip AAR metadata check (SDK 37 not yet available) |
+| 37 | `7575bd7` | disable checkAarMetadata tasks (SDK 37 not yet available) |
+| 38 | `962f5a1` | ci: upload full build log as artifact for debugging |
+| 39 | `efe344e` | ci: print build errors to stdout for visibility |
+| 40 | `d9dce0f` | AGP 9.1.1 + compileSdk 37.1 DSL + SDK 37.1 in CI |
+| 41 | `6b0a41d` | ci: trigger build with debug logs |
+| 42 | `e1ac0a1` | fix: remove non-existent expressiveDarkColorScheme, use M3E built-in palette |
+| 43 | `e17e2fa` | feat: fixed signing + version rules + cubegit.txt + larger logout icon |
+| 44 | `20e35f6` | feat: CMF palette + Spec 2026 via MaterialKolor + larger logout icon (36dp) |
+| 45 | `bccf62c` | feat: CMF palette + Spec 2026 via MaterialKolor 6.1.0 |
+| 46 | `1c6d239` | fix: correct MaterialKolor 6.x import (com.materialkolor.material3) |
+| 47 | `1167f7c` | fix: correct DynamicMaterialExpressiveTheme params |
+| 48 | `bba4741` | fix: remove SPEC_2026 (CMF auto-uses it internally) |
+| 49 | `5474194` | fix: remove @ExperimentalMaterial3ExpressiveApi (gone in M3 1.5.0 stable) |
+| 50 | `5606e7e` | ci: print compile errors to stdout for debugging |
+| 51 | `f95c776` | fix: upgrade Kotlin to 2.4.0 (MaterialKolor 6.1.0 requires it) |
+| 52 | `07a0ff5` | fix: add @OptIn(ExperimentalMaterial3ExpressiveApi) - it exists in M3 1.5.0 |
+| 53 | `ec264ec` | ui: remove logout button, center title, fix splash bg colors |
+| 54 | `e607de1` | ci: add workflow_dispatch (canary/beta/release + beta_index) |
+| 55 | `988217c` | ci: build Beta.1 |
+| 56 | `37e37bd` | docs: add CHANGELOG.md (bilingual CN/EN, all commits up to Beta.1) |
