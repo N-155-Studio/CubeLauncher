@@ -43,7 +43,12 @@ jobs:
         run: |
           export CUBE_YEAR_SUFFIX="$(date +%y)"
           export CUBE_BUILD_TYPE="canary"
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
+          EXIT=${PIPESTATUS[0]}
+          echo "=== BUILD EXIT: $EXIT ==="
+          echo "=== COMPILE ERRORS ==="
+          grep -E "^e:|error:" /tmp/build.log | head -20
+          exit $EXIT
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
