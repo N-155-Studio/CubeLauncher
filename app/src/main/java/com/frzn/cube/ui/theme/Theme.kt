@@ -1,7 +1,6 @@
 package com.frzn.cube.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -16,7 +15,6 @@ import com.materialkolor.material3.DynamicMaterialExpressiveTheme
  * - 深色 + 浅色全 M3E
  * - 动效：MotionScheme.expressive()
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun CubeLauncherTheme(
     seedColor: Color,
