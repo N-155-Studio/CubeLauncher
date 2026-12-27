@@ -149,10 +149,10 @@ Signing: cubelauncher.jks (SHA-256)
 | 46 | `1c6d239` | fix: correct MaterialKolor 6.x import (com.materialkolor.material3) |
 | 47 | `1167f7c` | fix: correct DynamicMaterialExpressiveTheme params |
 | 48 | `bba4741` | fix: remove SPEC_2026 (CMF auto-uses it internally) |
-| 49 | `5474194` | fix: remove @ExperimentalMaterial3ExpressiveApi (gone in M3 1.5.0 stable) |
+| 49 | `5474194` | fix: remove ExperimentalMaterial3ExpressiveApi (gone in M3 1.5.0 stable) |
 | 50 | `5606e7e` | ci: print compile errors to stdout for debugging |
 | 51 | `f95c776` | fix: upgrade Kotlin to 2.4.0 (MaterialKolor 6.1.0 requires it) |
-| 52 | `07a0ff5` | fix: add @OptIn(ExperimentalMaterial3ExpressiveApi) - it exists in M3 1.5.0 |
+| 52 | `07a0ff5` | fix: add OptIn annotation - it exists in M3 1.5.0 |
 | 53 | `ec264ec` | ui: remove logout button, center title, fix splash bg colors |
 | 54 | `e607de1` | ci: add workflow_dispatch (canary/beta/release + beta_index) |
 | 55 | `988217c` | ci: build Beta.1 |
