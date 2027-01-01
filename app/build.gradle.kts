@@ -48,19 +48,9 @@ android {
         }
     }
 
-    // outOfApks 结构：base + 架构 + dpi
-    splits {
-        abi {
-            isEnable = true
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isResolvable = true
-        }
-        density {
-            isEnable = true
-            include("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
-            isResolvable = true
-        }
-    }
+    // outOfApks：通过 CI 脚本拆分，不在 gradle 中配置 splits
+    // base.apk = 完整 APK（代码 + 语言 + 共享资源）
+    // 架构/dpi 拆分在 CI 中处理
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
