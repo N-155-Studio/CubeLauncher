@@ -53,15 +53,6 @@ android {
         }
     }
 
-    // outOfApks 结构：base + 架构 + dpi
-    splits {
-        isResolvable = true
-        abi {
-            enable = true
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
