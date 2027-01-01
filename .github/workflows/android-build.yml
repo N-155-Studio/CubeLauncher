@@ -68,8 +68,8 @@ jobs:
 
           echo "=== Building: $BUILD_TYPE (artifact: $ARTIFACT_NAME) ==="
 
-          # 构建 APK（单文件）+ outOfApks（base + splits）
-          ./gradlew assembleDebug bundleDebug --no-daemon 2>&1 | tee /tmp/build.log
+          # 构建 outOfApks（有 splits 时 assembleDebug 自动生成 base + split apk）
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
           echo "=== BUILD EXIT: $EXIT ==="
           exit $EXIT
