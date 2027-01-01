@@ -79,14 +79,3 @@ jobs:
         with:
           name: cube-launcher-can
           path: app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Upload outOfApks
-        uses: actions/upload-artifact@v4
-        with:
-          name: cube-launcher-can-splits
-          path: |
-            app/build/outputs/apk/debug/base.apk
-            app/build/outputs/apk/debug/*.apk
-          include: |
-            app/build/outputs/apk/debug/split/*/*.apk
-            app/build/outputs/apk/debug/base.apk
