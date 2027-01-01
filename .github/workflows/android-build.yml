@@ -55,8 +55,7 @@ jobs:
       - name: Build Debug APK
         run: |
           export CUBE_YEAR_SUFFIX="$(date +%y)"
-          export CUBE_BUILD_TYPE="beta"
-          export CUBE_BETA_INDEX="1"
+          export CUBE_BUILD_TYPE="canary"
           echo "=== Building Beta.1 ==="
           ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
