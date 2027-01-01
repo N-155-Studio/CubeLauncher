@@ -55,15 +55,10 @@ android {
 
     // outOfApks 结构：base + 架构 + dpi
     splits {
+        isResolvable = true
         abi {
-            isEnable = true
-            setInclude("arm64-v8a", "armeabi-v7a", "x86_64")
-            isResolvable = true
-        }
-        density {
-            isEnable = true
-            setInclude("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
-            isResolvable = true
+            enable = true
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
         }
     }
 
