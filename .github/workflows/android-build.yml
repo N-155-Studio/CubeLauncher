@@ -42,22 +42,34 @@ jobs:
       - name: Install Android SDK platform-37.1
         run: |
           SDKMGR=$(find "$ANDROID_HOME" -name sdkmanager -type f 2>/dev/null | head -1)
-          echo "sdkmanager: $SDKMGR"
           yes | "$SDKMGR" "platforms;android-37.1" "build-tools;36.0.0" "platform-tools"
 
-      - name: Generate cubegit.txt (git log base64)
+      - name: Generate cubegit.txt
         run: |
           git log --reverse --format="%H|%an|%ad|%s" --date=short > /tmp/cubegit_raw.txt
           mkdir -p app/src/main/assets
           base64 /tmp/cubegit_raw.txt > app/src/main/assets/cubegit.txt
-          echo "=== cubegit.txt ($(wc -l < /tmp/cubegit_raw.txt) commits) ==="
 
-      - name: Build Debug APK
+      - name: Build APK + outOfApks
         run: |
           export CUBE_YEAR_SUFFIX="$(date +%y)"
-          export CUBE_BUILD_TYPE="canary"
-          echo "=== Building Beta.1 ==="
-          ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/build.log
+          # workflow_dispatch 可传参，push 触发默认 canary
+          BUILD_TYPE="${{ github.event.inputs.build_type || 'canary' }}"
+          BETA_INDEX="${{ github.event.inputs.beta_index || '1' }}"
+          export CUBE_BUILD_TYPE="$BUILD_TYPE"
+          export CUBE_BETA_INDEX="$BETA_INDEX"
+
+          ARTIFACT_NAME="cube-launcher"
+          if [ "$BUILD_TYPE" = "canary" ]; then
+            ARTIFACT_NAME="cube-launcher-can"
+          elif [ "$BUILD_TYPE" = "beta" ]; then
+            ARTIFACT_NAME="cube-launcher-beta"
+          fi
+
+          echo "=== Building: $BUILD_TYPE (artifact: $ARTIFACT_NAME) ==="
+
+          # 构建 APK（单文件）+ outOfApks（base + splits）
+          ./gradlew assembleDebug bundleDebug --no-daemon 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
           echo "=== BUILD EXIT: $EXIT ==="
           exit $EXIT
@@ -65,5 +77,16 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: cube-launcher-beta
+          name: cube-launcher-can
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload outOfApks
+        uses: actions/upload-artifact@v4
+        with:
+          name: cube-launcher-can-splits
+          path: |
+            app/build/outputs/apk/debug/base.apk
+            app/build/outputs/apk/debug/*.apk
+          include: |
+            app/build/outputs/apk/debug/split/*/*.apk
+            app/build/outputs/apk/debug/base.apk

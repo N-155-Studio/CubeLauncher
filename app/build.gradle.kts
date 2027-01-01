@@ -34,16 +34,36 @@ android {
 
     buildTypes {
         debug {
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("cube")
-            isMinifyEnabled = false
-        }
-        release {
-            signingConfig = signingConfigs.getByName("cube")
-            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("cube")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    // outOfApks 结构：base + 架构 + dpi
+    splits {
+        abi {
+            isEnable = true
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isResolvable = true
+        }
+        density {
+            isEnable = true
+            include("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi")
+            isResolvable = true
         }
     }
 
