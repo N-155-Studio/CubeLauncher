@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.frzn.cube.ui.screen.OnboardingScreen
 import com.frzn.cube.ui.screen.WelcomeSheetContent
@@ -30,7 +31,6 @@ fun CubeLauncherApp() {
     val context = LocalContext.current
     val isDark = isSystemInDarkTheme()
 
-    // Android 12+ 动态取色种子；否则品牌蓝
     val seedColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val sysScheme = if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         sysScheme.primary
@@ -55,34 +55,37 @@ fun CubeLauncherApp() {
             scope.launch { sheetState.hide() }
         }
 
+        // 用 Box 包裹：背景 + 应用栏固定顶部（不随 insets 跳动）
         Box(modifier = Modifier.fillMaxSize()) {
+            // 背景层
             OnboardingScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .blur(if (showSheet) 8.dp else 0.dp)
                     .alpha(if (showSheet) 0.5f else 1f),
             )
+
+            // 顶部应用栏（固定在 Box 顶部，不受底部导航栏 insets 影响）
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .statusBarsPadding()
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    text = "CubeLauncher",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
+            }
         }
 
-        // 顶部应用栏 64dp（标题居中）
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .statusBarsPadding()
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Text(
-                text = "CubeLauncher",
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-        }
-
-        // 底部面板
+        // 底部面板（字体缩放限制在面板内）
         if (showSheet) {
             ModalBottomSheet(
                 onDismissRequest = { scope.launch { sheetState.hide() } },
@@ -97,14 +100,23 @@ fun CubeLauncherApp() {
                 scrimColor = Color.Black.copy(alpha = 0.32f),
                 modifier = Modifier.width(616.dp),
             ) {
-                WelcomeSheetContent(
-                    onGithubClick = {
-                        context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/N-155S/CubeLauncher")),
-                        )
-                    },
-                    onDismiss = { scope.launch { sheetState.hide() } },
-                )
+                // 修复字体过大：面板内文字密度固定为 1.0（不跟随系统字体缩放）
+                val systemDensity = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(
+                        density = systemDensity.density,
+                        fontScale = 1f,
+                    )
+                ) {
+                    WelcomeSheetContent(
+                        onGithubClick = {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/N-155S/CubeLauncher")),
+                            )
+                        },
+                        onDismiss = { scope.launch { sheetState.hide() } },
+                    )
+                }
             }
         }
     }
