@@ -69,7 +69,7 @@ fun CubeLauncherApp() {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp)
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .background(MaterialTheme.colorScheme.surfaceContainer)
                 .statusBarsPadding()
                 .padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -78,7 +78,7 @@ fun CubeLauncherApp() {
             Text(
                 text = "CubeLauncher",
                 style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = MaterialTheme.colorScheme.onSurface,
             )
         }
 
